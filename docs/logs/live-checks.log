@@ -1,0 +1,74 @@
+$ C:\Users\A33C~1\AppData\Local\Temp\opencode\redis-win\Redis-8.12.2-Windows-x64-msys2\redis-cli.exe -h localhost -p 6379 FLUSHDB
+OK
+
+$ curl.exe -s -i -X POST http://127.0.0.1:8080/links -H Content-Type: application/json --data-binary @C:\Users\A33C~1\AppData\Local\Temp\opencode\demo-example.json
+HTTP/1.1 201 Created
+date: Fri, 18 Dec 2026 21:38:45 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+
+{"code":"8198d1","short_url":"http://localhost:8080/8198d1"}
+
+$ curl.exe -s -i http://127.0.0.1:8080/links/8198d1
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 21:38:45 GMT
+server: uvicorn
+content-length: 46
+content-type: application/json
+
+{"code":"8198d1","url":"https://example.org/"}
+
+$ curl.exe -s -i http://127.0.0.1:8080/8198d1
+HTTP/1.1 307 Temporary Redirect
+date: Fri, 18 Dec 2026 21:38:45 GMT
+server: uvicorn
+content-length: 0
+location: https://example.org/
+
+$ C:\Users\A33C~1\AppData\Local\Temp\opencode\redis-win\Redis-8.12.2-Windows-x64-msys2\redis-cli.exe -h localhost -p 6379 GET link:8198d1
+https://example.org/
+
+$ curl.exe -s -o NUL -w GET /links/unknown -> %{http_code}\n http://127.0.0.1:8080/links/unknown
+GET /links/unknown -> 404
+
+$ curl.exe -s -o NUL -w GET /unknown -> %{http_code}\n http://127.0.0.1:8080/unknown
+GET /unknown -> 404
+
+$ curl.exe -s -i -X POST http://127.0.0.1:8080/links -H Content-Type: application/json --data-binary @C:\Users\A33C~1\AppData\Local\Temp\opencode\demo-invalid.json
+HTTP/1.1 422 Unprocessable Entity
+date: Fri, 18 Dec 2026 21:38:45 GMT
+server: uvicorn
+content-length: 185
+content-type: application/json
+
+{"detail":[{"type":"url_parsing","loc":["body","url"],"msg":"Input should be a valid URL, relative URL without a base","input":"example","ctx":{"error":"relative URL without a base"}}]}
+
+# base code SHA-256 for https://collision.example.org/: fd2ac0
+
+$ C:\Users\A33C~1\AppData\Local\Temp\opencode\redis-win\Redis-8.12.2-Windows-x64-msys2\redis-cli.exe -h localhost -p 6379 SET link:fd2ac0 https://other.example/
+OK
+
+$ curl.exe -s -i -X POST http://127.0.0.1:8080/links -H Content-Type: application/json --data-binary @C:\Users\A33C~1\AppData\Local\Temp\opencode\demo-collision.json
+HTTP/1.1 201 Created
+date: Fri, 18 Dec 2026 21:38:45 GMT
+server: uvicorn
+content-length: 64
+content-type: application/json
+
+{"code":"fd2ac0-1","short_url":"http://localhost:8080/fd2ac0-1"}
+
+$ curl.exe -s http://127.0.0.1:8080/links/fd2ac0
+{"code":"fd2ac0","url":"https://other.example/"}
+
+$ curl.exe -s http://127.0.0.1:8080/links/fd2ac0-1
+{"code":"fd2ac0-1","url":"https://collision.example.org/"}
+
+$ C:\Users\A33C~1\AppData\Local\Temp\opencode\redis-win\Redis-8.12.2-Windows-x64-msys2\redis-cli.exe -h localhost -p 6379 GET link:fd2ac0
+https://other.example/
+
+$ C:\Users\A33C~1\AppData\Local\Temp\opencode\redis-win\Redis-8.12.2-Windows-x64-msys2\redis-cli.exe -h localhost -p 6379 GET link:fd2ac0-1
+https://collision.example.org/
+
+$ curl.exe -s -X POST http://127.0.0.1:8080/links -H Content-Type: application/json --data-binary @C:\Users\A33C~1\AppData\Local\Temp\opencode\demo-collision.json
+{"code":"fd2ac0-1","short_url":"http://localhost:8080/fd2ac0-1"}

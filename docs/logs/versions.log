@@ -1,0 +1,4 @@
+﻿uv 0.14.0 (5fa93ac02 2026-12-17 x86_64-pc-windows-msvc)
+Python 3.11.18
+Redis server v=8.12.2 sha=00000000:0 malloc=libc bits=64 build=f4ff5f4edef7af86
+Docker Compose version v5.8.1

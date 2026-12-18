@@ -1,0 +1,9 @@
+tests/test_links.py::test_create_and_lookup => 1 passed in 0.43s
+tests/test_links.py::test_redirect => 1 passed in 0.43s
+tests/test_links.py::test_invalid_input[payload0] => 1 passed in 0.42s
+tests/test_links.py::test_invalid_input[payload1] => 1 passed in 0.41s
+tests/test_links.py::test_unknown_code => 1 passed in 0.42s
+tests/test_links.py::test_docs_and_openapi_available => 1 passed in 0.41s
+tests/test_links.py::test_repeated_url_returns_same_code => 1 passed in 0.42s
+tests/test_links.py::test_collision_appends_suffix_and_keeps_existing => 1 passed in 0.43s
+tests/test_links.py::test_collision_exhaustion_returns_503 => 1 passed in 0.42s

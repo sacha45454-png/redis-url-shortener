@@ -1,0 +1,16 @@
+INFO:     Started server process [5868]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63157 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63162 - "POST /links HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63164 - "GET /links/8198d1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63165 - "GET /8198d1 HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:63167 - "GET /links/unknown HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63168 - "GET /unknown HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63169 - "POST /links HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63174 - "POST /links HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63175 - "GET /links/fd2ac0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63176 - "GET /links/fd2ac0-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63177 - "GET /fd2ac0 HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:63183 - "POST /links HTTP/1.1" 201 Created

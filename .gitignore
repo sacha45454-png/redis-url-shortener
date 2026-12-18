@@ -1,0 +1,19 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Переменные окружения и локальные файлы
+.env
+# Логи: игнорируем локальные *.log, но сохраняем логи проверок для отчёта
+*.log
+!docs/logs/*.log
+*.pid
+.idea/
+.vscode/

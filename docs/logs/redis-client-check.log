@@ -1,0 +1,6 @@
+get('check:set-if-absent') до записи -> None
+set_if_absent('check:set-if-absent', 'first-value') -> True
+get('check:set-if-absent') после первой записи -> 'first-value'
+set_if_absent('check:set-if-absent', 'second-value') -> False
+get('check:set-if-absent') после повторной попытки -> 'first-value'
+Проверка пройдена: повторная запись отклонена, исходное значение сохранено.
