@@ -1,0 +1,513 @@
+# GitHub Actions, CI run 50394695463 (status: completed, conclusion: success)
+# https://github.com/sacha45454-png/redis-url-shortener/actions/runs/50394695463
+# Job: Docker Compose smoke test (job id 155481532485)
+# https://github.com/sacha45454-png/redis-url-shortener/actions/runs/50394695463/job/155481532485
+﻿2026-12-18T21:44:37.6021200Z Current runner version: '2.338.2'
+2026-12-18T21:44:37.6041764Z ##[group]Runner Image Provisioner
+2026-12-18T21:44:37.6042516Z Hosted Compute Agent
+2026-12-18T21:44:37.6043067Z Version: 20261207.648
+2026-12-18T21:44:37.6043577Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T21:44:37.6044287Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T21:44:37.6044886Z Worker ID: {92e6020f-9e08-42cc-8917-b5c179ea9398}
+2026-12-18T21:44:37.6045502Z Region: eastus2
+2026-12-18T21:44:37.6045960Z Cloud: Azure
+2026-12-18T21:44:37.6046397Z ##[endgroup]
+2026-12-18T21:44:37.6047581Z ##[group]Operating System
+2026-12-18T21:44:37.6048099Z Ubuntu
+2026-12-18T21:44:37.6048622Z 26.04.1
+2026-12-18T21:44:37.6049064Z LTS
+2026-12-18T21:44:37.6049499Z ##[endgroup]
+2026-12-18T21:44:37.6050038Z ##[group]Runner Image
+2026-12-18T21:44:37.6050842Z Image: ubuntu-26.04
+2026-12-18T21:44:37.6051360Z Version: 20261214.36.1
+2026-12-18T21:44:37.6052408Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T21:44:37.6053695Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T21:44:37.6054794Z ##[endgroup]
+2026-12-18T21:44:37.6055804Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T21:44:37.6057656Z Contents: read
+2026-12-18T21:44:37.6058498Z Metadata: read
+2026-12-18T21:44:37.6058978Z Packages: read
+2026-12-18T21:44:37.6059440Z ##[endgroup]
+2026-12-18T21:44:37.6061442Z Secret source: Actions
+2026-12-18T21:44:37.6062264Z Cache mode: write
+2026-12-18T21:44:37.6063177Z Prepare workflow directory
+2026-12-18T21:44:37.6405998Z Prepare all required actions
+2026-12-18T21:44:37.6486470Z Getting action download info
+2026-12-18T21:44:37.8938692Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-18T21:44:38.0755749Z Complete job name: Docker Compose smoke test
+2026-12-18T21:44:38.1612842Z ##[group]Run actions/checkout@v7
+2026-12-18T21:44:38.1613506Z with:
+2026-12-18T21:44:38.1613941Z   repository: sacha45454-png/redis-url-shortener
+2026-12-18T21:44:38.1617289Z   token: ***
+2026-12-18T21:44:38.1617645Z   ssh-strict: true
+2026-12-18T21:44:38.1617999Z   ssh-user: git
+2026-12-18T21:44:38.1618360Z   persist-credentials: true
+2026-12-18T21:44:38.1618757Z   clean: true
+2026-12-18T21:44:38.1619125Z   sparse-checkout-cone-mode: true
+2026-12-18T21:44:38.1619538Z   fetch-depth: 1
+2026-12-18T21:44:38.1619886Z   fetch-tags: false
+2026-12-18T21:44:38.1620406Z   show-progress: true
+2026-12-18T21:44:38.1620770Z   lfs: false
+2026-12-18T21:44:38.1621106Z   submodules: false
+2026-12-18T21:44:38.1621476Z   set-safe-directory: true
+2026-12-18T21:44:38.1621884Z   allow-unsafe-pr-checkout: false
+2026-12-18T21:44:38.1622465Z ##[endgroup]
+2026-12-18T21:44:38.2466926Z Syncing repository: sacha45454-png/redis-url-shortener
+2026-12-18T21:44:38.2469077Z ##[group]Getting Git version info
+2026-12-18T21:44:38.2470142Z Working directory is '/home/runner/work/redis-url-shortener/redis-url-shortener'
+2026-12-18T21:44:38.2471787Z [command]/usr/bin/git version
+2026-12-18T21:44:38.2472416Z git version 2.56.1
+2026-12-18T21:44:38.2482441Z ##[endgroup]
+2026-12-18T21:44:38.2489189Z Temporarily overriding HOME='/home/runner/work/_temp/5d86f895-08de-4a24-838c-235a0ae05368' before making global git config changes
+2026-12-18T21:44:38.2491540Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T21:44:38.2493257Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/redis-url-shortener/redis-url-shortener
+2026-12-18T21:44:38.3203686Z Deleting the contents of '/home/runner/work/redis-url-shortener/redis-url-shortener'
+2026-12-18T21:44:38.3206348Z ##[group]Determining repository object format
+2026-12-18T21:44:38.3207584Z ##[endgroup]
+2026-12-18T21:44:38.3211800Z ##[group]Initializing the repository
+2026-12-18T21:44:38.3212564Z [command]/usr/bin/git init /home/runner/work/redis-url-shortener/redis-url-shortener
+2026-12-18T21:44:38.3307149Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T21:44:38.3308431Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T21:44:38.3309473Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T21:44:38.3310102Z hint: call:
+2026-12-18T21:44:38.3310673Z hint:
+2026-12-18T21:44:38.3311144Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T21:44:38.3311693Z hint:
+2026-12-18T21:44:38.3312204Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T21:44:38.3312975Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T21:44:38.3313606Z hint:
+2026-12-18T21:44:38.3313997Z hint: 	git branch -m <name>
+2026-12-18T21:44:38.3314431Z hint:
+2026-12-18T21:44:38.3315142Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T21:44:38.3316416Z Initialized empty Git repository in /home/runner/work/redis-url-shortener/redis-url-shortener/.git/
+2026-12-18T21:44:38.3324363Z [command]/usr/bin/git remote add origin https://github.com/sacha45454-png/redis-url-shortener
+2026-12-18T21:44:38.3365969Z ##[endgroup]
+2026-12-18T21:44:38.3366941Z ##[group]Disabling automatic garbage collection
+2026-12-18T21:44:38.3369523Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T21:44:38.3397986Z ##[endgroup]
+2026-12-18T21:44:38.3398862Z ##[group]Setting up auth
+2026-12-18T21:44:38.3399593Z Removing SSH command configuration
+2026-12-18T21:44:38.3403783Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T21:44:38.3432125Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T21:44:38.3882385Z Removing HTTP extra header
+2026-12-18T21:44:38.3887181Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T21:44:38.3916407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T21:44:38.4145755Z Removing includeIf entries pointing to credentials config files
+2026-12-18T21:44:38.4150654Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T21:44:38.4179446Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T21:44:38.4413271Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T21:44:38.4448563Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git.path /home/runner/work/_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:44:38.4474852Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:44:38.4504352Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:44:38.4533327Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:44:38.4559345Z ##[endgroup]
+2026-12-18T21:44:38.4560449Z ##[group]Fetching the repository
+2026-12-18T21:44:38.4565459Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3e163eed8dafd9c2292d00f403fdf65e442d87b7:refs/remotes/origin/main
+2026-12-18T21:44:38.6511284Z From https://github.com/sacha45454-png/redis-url-shortener
+2026-12-18T21:44:38.6513213Z  * [new ref]         3e163eed8dafd9c2292d00f403fdf65e442d87b7 -> origin/main
+2026-12-18T21:44:38.6520168Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-18T21:44:38.6544947Z   origin/main
+2026-12-18T21:44:38.6552815Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-18T21:44:38.6573842Z 3e163eed8dafd9c2292d00f403fdf65e442d87b7
+2026-12-18T21:44:38.6577366Z ##[endgroup]
+2026-12-18T21:44:38.6578053Z ##[group]Determining the checkout info
+2026-12-18T21:44:38.6578922Z ##[endgroup]
+2026-12-18T21:44:38.6581940Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T21:44:38.6627793Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T21:44:38.6656138Z ##[group]Checking out the ref
+2026-12-18T21:44:38.6659112Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-18T21:44:38.6730564Z Switched to a new branch 'main'
+2026-12-18T21:44:38.6735354Z branch 'main' set up to track 'origin/main'.
+2026-12-18T21:44:38.6745192Z ##[endgroup]
+2026-12-18T21:44:38.6785704Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T21:44:38.6809591Z 3e163eed8dafd9c2292d00f403fdf65e442d87b7
+2026-12-18T21:44:38.7012134Z ##[group]Run docker --version
+2026-12-18T21:44:38.7012700Z docker --version
+2026-12-18T21:44:38.7013158Z docker compose version
+2026-12-18T21:44:38.7050798Z shell: /usr/bin/bash -e {0}
+2026-12-18T21:44:38.7051290Z ##[endgroup]
+2026-12-18T21:44:40.2403608Z Docker version 29.4.2, build 055a478
+2026-12-18T21:44:42.3674901Z Docker Compose version v5.1.3
+2026-12-18T21:44:42.3792901Z ##[group]Run docker compose up --build -d --wait
+2026-12-18T21:44:42.3793316Z docker compose up --build -d --wait
+2026-12-18T21:44:42.3828662Z shell: /usr/bin/bash -e {0}
+2026-12-18T21:44:42.3828931Z ##[endgroup]
+2026-12-18T21:44:42.5562018Z  Image redis:7-alpine Pulling 
+2026-12-18T21:44:44.1037042Z  4a603bc2424c Pulling fs layer 0B
+2026-12-18T21:44:44.1038066Z  710f3da1112f Pulling fs layer 0B
+2026-12-18T21:44:44.1038875Z  f55179448640 Pulling fs layer 0B
+2026-12-18T21:44:44.1039225Z  6c0bde7286d0 Pulling fs layer 0B
+2026-12-18T21:44:44.1039513Z  0e50696bc150 Pulling fs layer 0B
+2026-12-18T21:44:44.1039808Z  4f4fb700ef54 Pulling fs layer 0B
+2026-12-18T21:44:44.1040099Z  ad83137ff0b2 Pulling fs layer 0B
+2026-12-18T21:44:44.2124584Z  dfed3a5d50b9 Downloading 24.69kB
+2026-12-18T21:44:44.2125334Z  5864e364268f Downloading 463.4kB
+2026-12-18T21:44:44.2135677Z  4f4fb700ef54 Already exists 0B
+2026-12-18T21:44:44.2930986Z  dfed3a5d50b9 Downloading 24.69kB
+2026-12-18T21:44:44.2931989Z  5864e364268f Downloading 463.4kB
+2026-12-18T21:44:44.2932845Z  4a603bc2424c Downloading 600B
+2026-12-18T21:44:44.2933315Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.2936209Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.3927250Z  4a603bc2424c Downloading 600B
+2026-12-18T21:44:44.3935814Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.3936077Z  f55179448640 Downloading 10.49MB
+2026-12-18T21:44:44.3936443Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.3936656Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.3936867Z  dfed3a5d50b9 Downloading 24.69kB
+2026-12-18T21:44:44.3937152Z  5864e364268f Downloading 463.4kB
+2026-12-18T21:44:44.3937353Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.5314545Z  dfed3a5d50b9 Downloading 24.69kB
+2026-12-18T21:44:44.5314961Z  5864e364268f Downloading 463.4kB
+2026-12-18T21:44:44.5331031Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.5331420Z  4a603bc2424c Downloading 600B
+2026-12-18T21:44:44.5331923Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.5332267Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:44.5332634Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.5333000Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.5924986Z  4a603bc2424c Downloading 600B
+2026-12-18T21:44:44.5925336Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.5925570Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:44.5925783Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.6006945Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.6007183Z  dfed3a5d50b9 Downloading 24.69kB
+2026-12-18T21:44:44.6007406Z  5864e364268f Downloading 463.4kB
+2026-12-18T21:44:44.6007612Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.6928735Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.6929175Z  dfed3a5d50b9 Downloading 24.69kB
+2026-12-18T21:44:44.6940988Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.6941335Z  4a603bc2424c Downloading 600B
+2026-12-18T21:44:44.6941567Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.6941826Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:44.6942042Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.7921873Z  4a603bc2424c Downloading 600B
+2026-12-18T21:44:44.7922293Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.7922637Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:44.7922972Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.7923289Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.7925288Z  5864e364268f Download complete 0B
+2026-12-18T21:44:44.7926246Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.8926977Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:44.8927389Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.8927756Z  ad83137ff0b2 Downloading 200.3kB
+2026-12-18T21:44:44.8928147Z  dfed3a5d50b9 Download complete 0B
+2026-12-18T21:44:44.8928487Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.8945055Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.9924023Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:44.9924685Z  ad83137ff0b2 Download complete 0B
+2026-12-18T21:44:44.9993709Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:44.9994178Z  4a603bc2424c Download complete 0B
+2026-12-18T21:44:44.9994515Z  710f3da1112f Downloading 3.794MB
+2026-12-18T21:44:44.9994817Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:45.0925673Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:45.0927189Z  710f3da1112f Download complete 0B
+2026-12-18T21:44:45.0927540Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:45.0927901Z  6c0bde7286d0 Downloading 948B
+2026-12-18T21:44:45.0970807Z  710f3da1112f Extracting 1B
+2026-12-18T21:44:45.1923075Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:45.1924140Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:45.1953094Z  710f3da1112f Extracting 1B
+2026-12-18T21:44:45.2925344Z  f55179448640 Downloading 12.42MB
+2026-12-18T21:44:45.2930231Z  6c0bde7286d0 Download complete 0B
+2026-12-18T21:44:45.2930695Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:45.2968682Z  710f3da1112f Extracting 1B
+2026-12-18T21:44:45.3918808Z  0e50696bc150 Downloading 99B
+2026-12-18T21:44:45.3956864Z  710f3da1112f Extracting 1B
+2026-12-18T21:44:45.4926144Z  f55179448640 Download complete 0B
+2026-12-18T21:44:45.4927160Z  0e50696bc150 Download complete 0B
+2026-12-18T21:44:45.4960786Z  710f3da1112f Extracting 1B
+2026-12-18T21:44:45.5960448Z  710f3da1112f Extracting 1B
+2026-12-18T21:44:45.6938055Z  ad83137ff0b2 Extracting 1B
+2026-12-18T21:44:45.6966722Z  710f3da1112f Pull complete 0B
+2026-12-18T21:44:45.6973771Z  6c0bde7286d0 Pull complete 0B
+2026-12-18T21:44:45.7964446Z  ad83137ff0b2 Pull complete 0B
+2026-12-18T21:44:45.7976767Z  f55179448640 Extracting 1B
+2026-12-18T21:44:45.8957254Z  f55179448640 Pull complete 0B
+2026-12-18T21:44:45.9566833Z  4f4fb700ef54 Pull complete 0B
+2026-12-18T21:44:45.9576880Z  4a603bc2424c Pull complete 0B
+2026-12-18T21:44:45.9597093Z  0e50696bc150 Pull complete 0B
+2026-12-18T21:44:45.9604240Z  Image redis:7-alpine Pulled 
+2026-12-18T21:44:50.0913813Z  Image redis-url-shortener-app Building 
+2026-12-18T21:44:50.2152234Z #1 [internal] load local bake definitions
+2026-12-18T21:44:50.3655841Z #1 reading from stdin 578B done
+2026-12-18T21:44:50.3656224Z #1 DONE 0.0s
+2026-12-18T21:44:50.6942679Z 
+2026-12-18T21:44:50.6943277Z #2 [internal] load build definition from Dockerfile
+2026-12-18T21:44:50.6943797Z #2 transferring dockerfile: 418B 0.0s done
+2026-12-18T21:44:50.6944149Z #2 DONE 0.1s
+2026-12-18T21:44:50.6944284Z 
+2026-12-18T21:44:50.6944503Z #3 [auth] library/python:pull token for registry-1.docker.io
+2026-12-18T21:44:50.8446644Z #3 DONE 0.0s
+2026-12-18T21:44:50.8446804Z 
+2026-12-18T21:44:50.8446957Z #4 [internal] load metadata for ghcr.io/astral-sh/uv:0.14.0
+2026-12-18T21:44:51.1040690Z #4 ...
+2026-12-18T21:44:51.1040864Z 
+2026-12-18T21:44:51.1041139Z #5 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+2026-12-18T21:44:51.1041474Z #5 DONE 0.5s
+2026-12-18T21:44:51.2544608Z 
+2026-12-18T21:44:51.2545185Z #4 [internal] load metadata for ghcr.io/astral-sh/uv:0.14.0
+2026-12-18T21:44:51.6712534Z #4 DONE 1.0s
+2026-12-18T21:44:51.8394253Z 
+2026-12-18T21:44:51.8394784Z #6 [internal] load .dockerignore
+2026-12-18T21:44:51.8395089Z #6 transferring context: 110B done
+2026-12-18T21:44:51.8395310Z #6 DONE 0.0s
+2026-12-18T21:44:51.8395410Z 
+2026-12-18T21:44:51.8395706Z #7 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f
+2026-12-18T21:44:51.8396263Z #7 resolve ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f
+2026-12-18T21:44:52.3224934Z #7 ...
+2026-12-18T21:44:52.3225153Z 
+2026-12-18T21:44:52.3225287Z #8 [internal] load build context
+2026-12-18T21:44:52.3225660Z #8 transferring context: 68.09kB done
+2026-12-18T21:44:52.3225995Z #8 DONE 0.5s
+2026-12-18T21:44:52.3226139Z 
+2026-12-18T21:44:52.3226541Z #7 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f
+2026-12-18T21:44:52.3227870Z #7 resolve ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f 0.5s done
+2026-12-18T21:44:52.3228763Z #7 sha256:47e84a5b9dcc72a778c5c515921cea8ad462682ec82957ab9b26a98ab907379f 0B / 98B 0.2s
+2026-12-18T21:44:52.4720474Z #7 sha256:47e84a5b9dcc72a778c5c515921cea8ad462682ec82957ab9b26a98ab907379f 98B / 98B 0.3s
+2026-12-18T21:44:52.4721123Z #7 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 13.63MB / 19.90MB 0.2s
+2026-12-18T21:44:52.6182255Z #7 sha256:47e84a5b9dcc72a778c5c515921cea8ad462682ec82957ab9b26a98ab907379f 98B / 98B 0.4s done
+2026-12-18T21:44:52.6182912Z #7 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 19.90MB / 19.90MB 0.3s
+2026-12-18T21:44:52.7958125Z #7 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 19.90MB / 19.90MB 0.5s done
+2026-12-18T21:44:52.7959056Z #7 extracting sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3
+2026-12-18T21:44:52.8821783Z #7 extracting sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 0.2s done
+2026-12-18T21:44:52.8829344Z #7 DONE 1.2s
+2026-12-18T21:44:52.8829551Z 
+2026-12-18T21:44:52.8830126Z #9 [stage-0 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+2026-12-18T21:44:52.8831594Z #9 resolve docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 0.5s done
+2026-12-18T21:44:52.8832629Z #9 sha256:18915d37c41d89026b566365a91cf358602418cb1d113d4b98e653dd1a59d8a7 247B / 247B 0.0s done
+2026-12-18T21:44:52.8833534Z #9 sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 16.04MB / 16.04MB 0.4s done
+2026-12-18T21:44:52.8834464Z #9 sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9 3.34MB / 3.34MB 0.4s done
+2026-12-18T21:44:52.8835321Z #9 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.3s
+2026-12-18T21:44:52.8836180Z #9 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+2026-12-18T21:44:53.0395614Z #9 ...
+2026-12-18T21:44:53.0396133Z 
+2026-12-18T21:44:53.0396998Z #7 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f
+2026-12-18T21:44:53.0398135Z #7 extracting sha256:47e84a5b9dcc72a778c5c515921cea8ad462682ec82957ab9b26a98ab907379f done
+2026-12-18T21:44:53.0398786Z #7 DONE 1.2s
+2026-12-18T21:44:53.1902042Z 
+2026-12-18T21:44:53.1903037Z #9 [stage-0 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+2026-12-18T21:44:53.2558991Z #9 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.6s done
+2026-12-18T21:44:53.2559424Z #9 DONE 1.6s
+2026-12-18T21:44:53.4062504Z 
+2026-12-18T21:44:53.4064149Z #9 [stage-0 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+2026-12-18T21:44:53.4065692Z #9 extracting sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9
+2026-12-18T21:44:53.6800112Z #9 extracting sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9 0.4s done
+2026-12-18T21:44:53.6800865Z #9 DONE 2.0s
+2026-12-18T21:44:53.8303404Z 
+2026-12-18T21:44:53.8304403Z #9 [stage-0 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+2026-12-18T21:44:53.8305065Z #9 extracting sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625
+2026-12-18T21:44:54.2462190Z #9 extracting sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 0.6s done
+2026-12-18T21:44:54.2462710Z #9 DONE 2.5s
+2026-12-18T21:44:54.4172945Z 
+2026-12-18T21:44:54.4173624Z #9 [stage-0 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+2026-12-18T21:44:54.4174569Z #9 extracting sha256:18915d37c41d89026b566365a91cf358602418cb1d113d4b98e653dd1a59d8a7 0.0s done
+2026-12-18T21:44:54.4175136Z #9 DONE 2.6s
+2026-12-18T21:44:54.4175565Z 
+2026-12-18T21:44:54.4175821Z #10 [stage-0 2/6] COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
+2026-12-18T21:44:58.1484152Z #10 DONE 3.9s
+2026-12-18T21:44:58.3351793Z 
+2026-12-18T21:44:58.3352163Z #11 [stage-0 3/6] WORKDIR /app
+2026-12-18T21:44:58.3352437Z #11 DONE 0.0s
+2026-12-18T21:44:58.3352546Z 
+2026-12-18T21:44:58.3352669Z #12 [stage-0 4/6] COPY pyproject.toml uv.lock ./
+2026-12-18T21:44:58.3352954Z #12 DONE 0.0s
+2026-12-18T21:44:58.3353043Z 
+2026-12-18T21:44:58.3353166Z #13 [stage-0 5/6] RUN uv sync --locked --no-dev
+2026-12-18T21:44:58.5561606Z #13 0.371 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+2026-12-18T21:44:58.5562004Z #13 0.371 Creating virtual environment at: .venv
+2026-12-18T21:44:58.7792924Z #13 0.374 Resolved 26 packages in 0.88ms
+2026-12-18T21:44:58.7793392Z #13 0.444 Downloading pydantic-core (2.2MiB)
+2026-12-18T21:44:58.8311956Z #13 0.646  Downloaded pydantic-core
+2026-12-18T21:44:58.9817126Z #13 0.647 Prepared 15 packages in 272ms
+2026-12-18T21:44:58.9858708Z #13 0.801 Installed 15 packages in 154ms
+2026-12-18T21:44:59.4161124Z #13 1.231 Bytecode compiled 491 files in 430ms
+2026-12-18T21:44:59.4161581Z #13 1.231  + annotated-doc==0.0.7
+2026-12-18T21:44:59.4161916Z #13 1.231  + annotated-types==0.8.0
+2026-12-18T21:44:59.5677803Z #13 1.231  + anyio==4.16.0
+2026-12-18T21:44:59.5678171Z #13 1.231  + click==8.5.1
+2026-12-18T21:44:59.5678455Z #13 1.231  + fastapi==0.168.3
+2026-12-18T21:44:59.5678732Z #13 1.231  + h11==0.16.0
+2026-12-18T21:44:59.5678912Z #13 1.231  + idna==3.22
+2026-12-18T21:44:59.5679110Z #13 1.231  + opentelemetry-api==1.46.2
+2026-12-18T21:44:59.5679332Z #13 1.231  + pydantic==2.14.4
+2026-12-18T21:44:59.5679532Z #13 1.231  + pydantic-core==2.50.5
+2026-12-18T21:44:59.5679742Z #13 1.231  + redis==8.2.1
+2026-12-18T21:44:59.5679925Z #13 1.231  + starlette==1.11.1
+2026-12-18T21:44:59.5680127Z #13 1.231  + typing-extensions==4.16.0
+2026-12-18T21:44:59.5680514Z #13 1.231  + typing-inspection==0.4.5
+2026-12-18T21:44:59.5680737Z #13 1.231  + uvicorn==0.58.0
+2026-12-18T21:44:59.8488524Z #13 DONE 1.7s
+2026-12-18T21:45:00.0011422Z 
+2026-12-18T21:45:00.0011993Z #14 [stage-0 6/6] COPY url_shortener ./url_shortener
+2026-12-18T21:45:00.0932069Z #14 DONE 0.2s
+2026-12-18T21:45:00.2455926Z 
+2026-12-18T21:45:00.2456422Z #15 exporting to image
+2026-12-18T21:45:00.2456778Z #15 exporting layers
+2026-12-18T21:45:02.6518299Z #15 exporting layers 2.6s done
+2026-12-18T21:45:02.8691459Z #15 exporting manifest sha256:7bf9e0cad81f8ae2ef7014f23f3b6acd1f7f84ca3bbcb0687064c1145b5e0314 done
+2026-12-18T21:45:02.8692801Z #15 exporting config sha256:e7dc02cfdae88cb817040bb819d372665d876f4c613b83d95268ed8190b7d332 done
+2026-12-18T21:45:02.8693933Z #15 exporting attestation manifest sha256:c3713a7bac447386a8973b5f256cf42f57df30760680a62c7b7cbd751769f513 done
+2026-12-18T21:45:02.8694944Z #15 exporting manifest list sha256:df12723c5fc8b863f958abc01e13c573ab5ec57fdbaf8ecbba7798c9d352ba33 0.0s done
+2026-12-18T21:45:02.8695670Z #15 naming to docker.io/library/redis-url-shortener-app:latest done
+2026-12-18T21:45:02.8696375Z #15 unpacking to docker.io/library/redis-url-shortener-app:latest
+2026-12-18T21:45:03.5525697Z #15 unpacking to docker.io/library/redis-url-shortener-app:latest 0.8s done
+2026-12-18T21:45:03.6153836Z #15 DONE 3.5s
+2026-12-18T21:45:03.6154047Z 
+2026-12-18T21:45:03.6154202Z #16 resolving provenance for metadata file
+2026-12-18T21:45:03.6154493Z #16 DONE 0.0s
+2026-12-18T21:45:03.6154718Z  Image redis-url-shortener-app Built 
+2026-12-18T21:45:03.6224662Z  Network redis-url-shortener_default Creating 
+2026-12-18T21:45:03.8167170Z  Network redis-url-shortener_default Created 
+2026-12-18T21:45:03.8174282Z  Container redis-url-shortener-redis-1 Creating 
+2026-12-18T21:45:04.7218635Z  Container redis-url-shortener-redis-1 Created 
+2026-12-18T21:45:04.7219241Z  Container redis-url-shortener-app-1 Creating 
+2026-12-18T21:45:04.7455629Z  Container redis-url-shortener-app-1 Created 
+2026-12-18T21:45:04.7606877Z  Container redis-url-shortener-redis-1 Starting 
+2026-12-18T21:45:05.7369237Z  Container redis-url-shortener-redis-1 Started 
+2026-12-18T21:45:05.7369784Z  Container redis-url-shortener-redis-1 Waiting 
+2026-12-18T21:45:11.2379650Z  Container redis-url-shortener-redis-1 Healthy 
+2026-12-18T21:45:11.5628236Z  Container redis-url-shortener-app-1 Starting 
+2026-12-18T21:45:11.5628742Z  Container redis-url-shortener-app-1 Started 
+2026-12-18T21:45:11.5629151Z  Container redis-url-shortener-app-1 Waiting 
+2026-12-18T21:45:11.5629596Z  Container redis-url-shortener-redis-1 Waiting 
+2026-12-18T21:45:12.0641581Z  Container redis-url-shortener-app-1 Healthy 
+2026-12-18T21:45:12.0641942Z  Container redis-url-shortener-redis-1 Healthy 
+2026-12-18T21:45:12.0756078Z ##[group]Run set -euo pipefail
+2026-12-18T21:45:12.0756410Z set -euo pipefail
+2026-12-18T21:45:12.0756679Z BASE=http://127.0.0.1:8080
+2026-12-18T21:45:12.0756907Z 
+2026-12-18T21:45:12.0757071Z for i in $(seq 1 30); do
+2026-12-18T21:45:12.0757335Z   if curl -fsS "$BASE/openapi.json" > /dev/null; then
+2026-12-18T21:45:12.0757600Z     break
+2026-12-18T21:45:12.0757768Z   fi
+2026-12-18T21:45:12.0757929Z   sleep 1
+2026-12-18T21:45:12.0758096Z done
+2026-12-18T21:45:12.0758298Z curl -fsS "$BASE/openapi.json" > /dev/null
+2026-12-18T21:45:12.0758581Z curl -fsS "$BASE/docs" | grep -q "Swagger UI"
+2026-12-18T21:45:12.0758862Z echo "Swagger UI and OpenAPI are available"
+2026-12-18T21:45:12.0759113Z 
+2026-12-18T21:45:12.0759312Z CREATE=$(curl -fsS -X POST "$BASE/links" \
+2026-12-18T21:45:12.0759602Z   -H "Content-Type: application/json" \
+2026-12-18T21:45:12.0759875Z   -d '{"url":"https://example.org/"}')
+2026-12-18T21:45:12.0760127Z echo "POST /links -> $CREATE"
+2026-12-18T21:45:12.0760713Z CODE=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["code"])' "$CREATE")
+2026-12-18T21:45:12.0761224Z SHORT_URL=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["short_url"])' "$CREATE")
+2026-12-18T21:45:12.0761649Z test "$SHORT_URL" = "http://localhost:8080/$CODE"
+2026-12-18T21:45:12.0761946Z echo "Created code=$CODE short_url=$SHORT_URL"
+2026-12-18T21:45:12.0762183Z 
+2026-12-18T21:45:12.0762454Z STORED=$(docker compose exec -T redis redis-cli GET "link:$CODE" | tr -d '\r')
+2026-12-18T21:45:12.0762992Z echo "redis GET link:$CODE -> $STORED"
+2026-12-18T21:45:12.0763256Z test "$STORED" = "https://example.org/"
+2026-12-18T21:45:12.0763483Z 
+2026-12-18T21:45:12.0763670Z LOOKUP=$(curl -fsS "$BASE/links/$CODE")
+2026-12-18T21:45:12.0763920Z echo "GET /links/$CODE -> $LOOKUP"
+2026-12-18T21:45:12.0764225Z test "$LOOKUP" = "{\"code\":\"$CODE\",\"url\":\"https://example.org/\"}"
+2026-12-18T21:45:12.0764510Z 
+2026-12-18T21:45:12.0764717Z curl -sS -D headers.txt -o /dev/null "$BASE/$CODE"
+2026-12-18T21:45:12.0764983Z cat headers.txt
+2026-12-18T21:45:12.0765190Z grep -q "^HTTP/1.1 307" headers.txt
+2026-12-18T21:45:12.0765469Z grep -qi "^location: https://example.org/" headers.txt
+2026-12-18T21:45:12.0765725Z 
+2026-12-18T21:45:12.0765975Z test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/links/unknown")" = "404"
+2026-12-18T21:45:12.0766350Z test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/unknown")" = "404"
+2026-12-18T21:45:12.0766710Z test "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/links" \
+2026-12-18T21:45:12.0767092Z   -H "Content-Type: application/json" -d '{"url":"example"}')" = "422"
+2026-12-18T21:45:12.0767463Z echo "404 for unknown codes and 422 for invalid URL confirmed"
+2026-12-18T21:45:12.0767733Z 
+2026-12-18T21:45:12.0767920Z echo "Restarting only the app service..."
+2026-12-18T21:45:12.0768169Z docker compose restart app
+2026-12-18T21:45:12.0768393Z for i in $(seq 1 30); do
+2026-12-18T21:45:12.0768643Z   if curl -fsS "$BASE/openapi.json" > /dev/null; then
+2026-12-18T21:45:12.0768896Z     break
+2026-12-18T21:45:12.0769064Z   fi
+2026-12-18T21:45:12.0769231Z   sleep 1
+2026-12-18T21:45:12.0769398Z done
+2026-12-18T21:45:12.0769575Z curl -fsS "$BASE/links/$CODE"
+2026-12-18T21:45:12.0769783Z echo
+2026-12-18T21:45:12.0770033Z curl -sS -D headers-after-restart.txt -o /dev/null "$BASE/$CODE"
+2026-12-18T21:45:12.0770930Z grep -q "^HTTP/1.1 307" headers-after-restart.txt
+2026-12-18T21:45:12.0771442Z grep -qi "^location: https://example.org/" headers-after-restart.txt
+2026-12-18T21:45:12.0771815Z echo "The link still works after docker compose restart app"
+2026-12-18T21:45:12.0772087Z 
+2026-12-18T21:45:12.0772299Z COLLISION_URL="https://collision.example.org/"
+2026-12-18T21:45:12.0772807Z COLLISION_BASE=$(python3 -c 'import hashlib,sys; print(hashlib.sha256(sys.argv[1].encode("utf-8")).hexdigest()[:6])' "$COLLISION_URL")
+2026-12-18T21:45:12.0773425Z docker compose exec -T redis redis-cli SET "link:$COLLISION_BASE" "https://other.example/" > /dev/null
+2026-12-18T21:45:12.0773845Z COLLISION=$(curl -fsS -X POST "$BASE/links" \
+2026-12-18T21:45:12.0774118Z   -H "Content-Type: application/json" \
+2026-12-18T21:45:12.0774379Z   -d "{\"url\":\"$COLLISION_URL\"}")
+2026-12-18T21:45:12.0774651Z echo "POST collision URL -> $COLLISION"
+2026-12-18T21:45:12.0775081Z NEW_CODE=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["code"])' "$COLLISION")
+2026-12-18T21:45:12.0775453Z test "$NEW_CODE" = "$COLLISION_BASE-1"
+2026-12-18T21:45:12.0775870Z test "$(curl -fsS "$BASE/links/$COLLISION_BASE")" = "{\"code\":\"$COLLISION_BASE\",\"url\":\"https://other.example/\"}"
+2026-12-18T21:45:12.0776387Z test "$(curl -fsS "$BASE/links/$NEW_CODE")" = "{\"code\":\"$NEW_CODE\",\"url\":\"$COLLISION_URL\"}"
+2026-12-18T21:45:12.0776916Z test "$(docker compose exec -T redis redis-cli GET "link:$COLLISION_BASE" | tr -d '\r')" = "https://other.example/"
+2026-12-18T21:45:12.0777464Z test "$(docker compose exec -T redis redis-cli GET "link:$NEW_CODE" | tr -d '\r')" = "$COLLISION_URL"
+2026-12-18T21:45:12.0777909Z echo "Collision resolved with suffix, previous mapping preserved"
+2026-12-18T21:45:12.0811647Z shell: /usr/bin/bash -e {0}
+2026-12-18T21:45:12.0811864Z ##[endgroup]
+2026-12-18T21:45:12.2131877Z Swagger UI and OpenAPI are available
+2026-12-18T21:45:12.2670132Z POST /links -> {"code":"8198d1","short_url":"http://localhost:8080/8198d1"}
+2026-12-18T21:45:12.3027887Z Created code=8198d1 short_url=http://localhost:8080/8198d1
+2026-12-18T21:45:12.4199716Z redis GET link:8198d1 -> https://example.org/
+2026-12-18T21:45:12.4283274Z GET /links/8198d1 -> {"code":"8198d1","url":"https://example.org/"}
+2026-12-18T21:45:12.4375603Z HTTP/1.1 307 Temporary Redirect
+2026-12-18T21:45:12.4375889Z date: Fri, 18 Dec 2026 21:45:12 GMT
+2026-12-18T21:45:12.4376103Z server: uvicorn
+2026-12-18T21:45:12.4376279Z content-length: 0
+2026-12-18T21:45:12.4376472Z location: https://example.org/
+2026-12-18T21:45:12.4376627Z 
+2026-12-18T21:45:12.4629404Z 404 for unknown codes and 422 for invalid URL confirmed
+2026-12-18T21:45:12.4629876Z Restarting only the app service...
+2026-12-18T21:45:12.5302259Z  Container redis-url-shortener-app-1 Restarting 
+2026-12-18T21:45:13.0101551Z  Container redis-url-shortener-app-1 Started 
+2026-12-18T21:45:13.0239658Z curl: (56) Recv failure: Connection reset by peer
+2026-12-18T21:45:14.0515806Z {"code":"8198d1","url":"https://example.org/"}
+2026-12-18T21:45:14.0606857Z The link still works after docker compose restart app
+2026-12-18T21:45:14.1711027Z POST collision URL -> {"code":"fd2ac0-1","short_url":"http://localhost:8080/fd2ac0-1"}
+2026-12-18T21:45:14.3777518Z Collision resolved with suffix, previous mapping preserved
+2026-12-18T21:45:14.3814894Z ##[group]Run docker compose down -v
+2026-12-18T21:45:14.3815167Z docker compose down -v
+2026-12-18T21:45:14.3847808Z shell: /usr/bin/bash -e {0}
+2026-12-18T21:45:14.3848023Z ##[endgroup]
+2026-12-18T21:45:14.4479647Z  Container redis-url-shortener-app-1 Stopping 
+2026-12-18T21:45:15.1404556Z  Container redis-url-shortener-app-1 Stopped 
+2026-12-18T21:45:15.1405029Z  Container redis-url-shortener-app-1 Removing 
+2026-12-18T21:45:15.1660566Z  Container redis-url-shortener-app-1 Removed 
+2026-12-18T21:45:15.1660987Z  Container redis-url-shortener-redis-1 Stopping 
+2026-12-18T21:45:15.3223705Z  Container redis-url-shortener-redis-1 Stopped 
+2026-12-18T21:45:15.3224201Z  Container redis-url-shortener-redis-1 Removing 
+2026-12-18T21:45:15.3305748Z  Container redis-url-shortener-redis-1 Removed 
+2026-12-18T21:45:15.3311696Z  Network redis-url-shortener_default Removing 
+2026-12-18T21:45:15.3792838Z  Network redis-url-shortener_default Removed 
+2026-12-18T21:45:15.3925757Z Post job cleanup.
+2026-12-18T21:45:15.4626526Z [command]/usr/bin/git version
+2026-12-18T21:45:15.4673068Z git version 2.56.1
+2026-12-18T21:45:15.4704982Z Temporarily overriding HOME='/home/runner/work/_temp/bee29d59-0b07-4142-9df5-5f9483d021f2' before making global git config changes
+2026-12-18T21:45:15.4709565Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T21:45:15.4710622Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/redis-url-shortener/redis-url-shortener
+2026-12-18T21:45:15.4740982Z Removing SSH command configuration
+2026-12-18T21:45:15.4746425Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T21:45:15.4779201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T21:45:15.5052802Z Removing HTTP extra header
+2026-12-18T21:45:15.5062401Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T21:45:15.5112712Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T21:45:15.5377113Z Removing includeIf entries pointing to credentials config files
+2026-12-18T21:45:15.5405703Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T21:45:15.5431470Z includeif.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git.path
+2026-12-18T21:45:15.5432538Z includeif.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git/worktrees/*.path
+2026-12-18T21:45:15.5433376Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T21:45:15.5433975Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T21:45:15.5438234Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git.path
+2026-12-18T21:45:15.5462416Z /home/runner/work/_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:45:15.5469950Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1537325a\-210a\-4239\-9825\-d0fa7f0cd98d\.config
+2026-12-18T21:45:15.5503779Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git/worktrees/*.path
+2026-12-18T21:45:15.5525120Z /home/runner/work/_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:45:15.5531110Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/redis-url-shortener/redis-url-shortener/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1537325a\-210a\-4239\-9825\-d0fa7f0cd98d\.config
+2026-12-18T21:45:15.5566030Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T21:45:15.5585584Z /github/runner_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:45:15.5591864Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1537325a\-210a\-4239\-9825\-d0fa7f0cd98d\.config
+2026-12-18T21:45:15.5619522Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T21:45:15.5639756Z /github/runner_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config
+2026-12-18T21:45:15.5644495Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1537325a\-210a\-4239\-9825\-d0fa7f0cd98d\.config
+2026-12-18T21:45:15.5705042Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T21:45:15.5942850Z Removing credentials config '/home/runner/work/_temp/git-credentials-1537325a-210a-4239-9825-d0fa7f0cd98d.config'
+2026-12-18T21:45:15.6082246Z Cleaning up orphan processes

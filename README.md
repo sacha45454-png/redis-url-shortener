@@ -631,7 +631,46 @@ services:
 В локальной среде (Windows, без Docker Engine и без установленного дистрибутива WSL) запустить контейнеры было невозможно, поэтому:
 
 - работа сервиса и все сценарии задания продемонстрированы реальным локальным запуском `uvicorn` + Redis (см. разделы выше и логи в `docs/logs/`);
-- сборка образа и полноценный запуск `docker compose up --build -d` выполнены в GitHub Actions на `ubuntu-latest` в job **Docker Compose smoke test**: сборка образа, старт `redis` и `app`, проверка `/docs` и `/openapi.json`, создание ссылки, `docker compose exec redis redis-cli GET link:КОД`, `307`, `404`, `422`, `docker compose restart app` с повторной проверкой ссылки, сценарий коллизии и остановка стенда. Лог job приложен в [`docs/logs/compose-ci.log`](docs/logs/compose-ci.log), актуальный статус — на [вкладке Actions](https://github.com/sacha45454-png/redis-url-shortener/actions/workflows/ci.yml).
+- сборка образа и полноценный запуск `docker compose up --build -d` выполнены в GitHub Actions на `ubuntu-latest` (runner `ubuntu-26.04`, Docker 29.4.2, Docker Compose v5.1.3) в job **Docker Compose smoke test**: сборка образа, старт `redis` и `app`, проверка `/docs` и `/openapi.json`, создание ссылки, `docker compose exec redis redis-cli GET link:КОД`, `307`, `404`, `422`, `docker compose restart app` с повторной проверкой ссылки, сценарий коллизии и остановка стенда.
+
+Запуск CI [`50394695463`](https://github.com/sacha45454-png/redis-url-shortener/actions/runs/50394695463) завершён успешно (`success`), оба job зелёные. Полный лог job приложен в [`docs/logs/compose-ci.log`](docs/logs/compose-ci.log):
+
+```text
+Swagger UI and OpenAPI are available
+POST /links -> {"code":"8198d1","short_url":"http://localhost:8080/8198d1"}
+Created code=8198d1 short_url=http://localhost:8080/8198d1
+redis GET link:8198d1 -> https://example.org/
+GET /links/8198d1 -> {"code":"8198d1","url":"https://example.org/"}
+HTTP/1.1 307 Temporary Redirect
+location: https://example.org/
+404 for unknown codes and 422 for invalid URL confirmed
+Restarting only the app service...
+ Container redis-url-shortener-app-1 Restarting
+ Container redis-url-shortener-app-1 Started
+The link still works after docker compose restart app
+POST collision URL -> {"code":"fd2ac0-1","short_url":"http://localhost:8080/fd2ac0-1"}
+Collision resolved with suffix, previous mapping preserved
+```
+
+Фрагмент лога job `Build and start services`:
+
+```text
+Docker version 29.4.2, build 055a478
+Docker Compose version v5.1.3
+ Image redis:7-alpine Pulled
+ Image redis-url-shortener-app Building
+ ...
+ #13 0.371 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+ #13 0.374 Resolved 26 packages in 0.88ms
+ #13 0.801 Installed 15 packages in 154ms
+ Image redis-url-shortener-app Built
+ Container redis-url-shortener-redis-1 Started
+ Container redis-url-shortener-redis-1 Healthy
+ Container redis-url-shortener-app-1 Started
+ Container redis-url-shortener-app-1 Healthy
+```
+
+Актуальный статус — badge в начале README и [вкладка Actions](https://github.com/sacha45454-png/redis-url-shortener/actions/workflows/ci.yml).
 
 ## CI: GitHub Actions
 
@@ -639,6 +678,17 @@ Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) запускае
 
 1. **`pytest: Python 3.11 + Redis 6380`** — сервис-контейнер `redis:7-alpine` с портом `127.0.0.1:6380:6379` и healthcheck; шаги: `uv python install 3.11`, `uv sync --locked`, `uv run python --version`, `uv run --locked pytest -q`.
 2. **`Docker Compose smoke test`** — `docker compose up --build -d --wait`, затем сквозная проверка API и Redis, `docker compose restart app`, сценарий коллизии; при ошибке выводятся логи `docker compose logs`, в конце всегда выполняется `docker compose down -v`.
+
+### Результат запуска CI
+
+Запуск [`50394695463`](https://github.com/sacha45454-png/redis-url-shortener/actions/runs/50394695463) от коммита `3e163ee`, статус `completed`, conclusion `success`:
+
+| Job | Результат | Ключевые строки лога |
+|---|---|---|
+| `pytest: Python 3.11 + Redis 6380` | success | `Installed Python 3.11.18`, `Python 3.11.18`, `9 passed, 1 warning in 0.72s` |
+| `Docker Compose smoke test` | success | образ собран, Redis `Healthy`, все проверки API/редиректа/рестарта/коллизии пройдены |
+
+Полные логи job: [`docs/logs/pytest-ci.log`](docs/logs/pytest-ci.log) и [`docs/logs/compose-ci.log`](docs/logs/compose-ci.log). В job `pytest` используется сервис-контейнер `redis:7-alpine` на `127.0.0.1:6380`; в job `compose` — `docker compose up --build -d --wait` на `ubuntu-26.04` с Docker 29.4.2 и Docker Compose v5.1.3.
 
 ## Среда выполнения
 
